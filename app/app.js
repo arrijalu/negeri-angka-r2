@@ -293,7 +293,7 @@
           '<input id="metricSearch" type="search" placeholder="Try “poverty”, “2025”, “World Bank”…" autocomplete="off" aria-describedby="rowCount"></div>' +
         '<p class="toolbar__count" id="rowCount" aria-live="polite"></p>' +
       "</div>" +
-      '<div class="table-scroll"><table class="data"><caption>All 34 indicators in the register, sortable by any column</caption><thead><tr>' +
+      '<div class="table-scroll"><table class="data"><caption id="registerCount">All 34 indicators in the register, sortable by any column</caption><thead><tr>' +
       cols.map(function (c) {
         return '<th scope="col" data-key="' + c.key + '"><button type="button" data-sort="' + c.key + '">' +
           esc(c.label) + '<span class="sort-ind" aria-hidden="true">↕</span></button></th>';
@@ -332,6 +332,8 @@
           '<td class="pub">' + esc(m.publisher) + "</td></tr>";
       }).join("") : '<tr class="empty-row"><td colspan="5">No indicator matches “' + esc(tableState.q) + '”.</td></tr>';
       count.innerHTML = "<b>" + list.length + "</b> of " + D.metrics.length + " indicators";
+      var cap = document.getElementById("registerCount");
+      if (cap) cap.textContent = "Showing " + list.length + " of " + D.metrics.length + " indicators, sortable by any column";
       $$("th", host).forEach(function (th) {
         var active = th.getAttribute("data-key") === tableState.key;
         if (active) th.setAttribute("aria-sort", tableState.dir === 1 ? "ascending" : "descending");
