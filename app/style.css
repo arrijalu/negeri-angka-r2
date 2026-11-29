@@ -302,7 +302,6 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .bar{fill:var(--burgundy);transition:fill .12s ease}
 .bar--neg{fill:var(--clay)}
 .bar-hit{fill:transparent;cursor:pointer}
-.bar-hit:hover + .bar,.bar-hit:focus + .bar{fill:var(--gold-2)}
 .bar-hit:focus{outline:none}
 .chart .bar:focus{outline:none}
 .bar.is-active{fill:var(--gold-2)}
@@ -312,7 +311,7 @@ html:not([data-theme="dark"]) .ic-moon{display:none}
 .chart .dot{fill:var(--paper);stroke:var(--burgundy);stroke-width:2.5}
 .chart .dot-hit{fill:transparent;cursor:pointer}
 .chart .dot-hit:focus{outline:none}
-.chart .dot-hit:focus + .dot,.chart .dot-hit:hover + .dot{fill:var(--gold);stroke:var(--gold-2);r:6}
+.chart .dot-hit:hover,.chart .dot-hit:focus{stroke:var(--gold-2);stroke-width:2;fill:rgba(176,141,87,.14)}
 .donut__seg{transition:opacity .12s ease;cursor:pointer}
 .donut__seg:hover,.donut__seg:focus{opacity:.78;outline:none}
 .donut__center-v{font-family:var(--serif);font-weight:700;font-size:26px;fill:var(--ink);font-variant-numeric:tabular-nums}

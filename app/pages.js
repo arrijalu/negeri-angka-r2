@@ -187,7 +187,7 @@
     F.lineChart($("#popLine"), D.series.population.map(function (r) {
       return { label: String(r.year), value: r.value };
     }), { unit: "million persons", dec: 0, sub: "World Bank WDI population, mid-year", label: "Line chart of total population, 2020 to 2025" });
-    F.donut($("#ageDonut"), ages, { unit: "% of total", dec: 2, center: "2024", centerLabel: "age structure", label: "Donut chart of population age structure, 2024" });
+    F.donut($("#ageDonut"), ages, { unit: "% of total", dec: 2, center: "2024", centerLabel: "age structure", sub: "World Bank WDI age structure, 2024", label: "Donut chart of population age structure, 2024" });
   }
 
   function cell(k, v, unit, d) {

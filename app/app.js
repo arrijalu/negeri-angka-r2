@@ -10,7 +10,7 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
@@ -96,31 +96,45 @@
     if (host._tipsBound) return;
     host._tipsBound = true;
     host.addEventListener("pointerover", function (e) {
-      var t = e.target.closest("[data-tip]");
+      var t = e.target.closest("[data-tip-kicker]");
       if (!t) return;
       showTip(t, e.clientX, e.clientY);
       var bar = t.getAttribute("data-mark");
       if (bar) { var m = host.querySelector(bar); if (m) m.classList.add("is-active"); }
     });
     host.addEventListener("pointermove", function (e) {
-      var t = e.target.closest("[data-tip]");
+      var t = e.target.closest("[data-tip-kicker]");
       if (t && tipEl && tipEl.classList.contains("is-on")) showTip(t, e.clientX, e.clientY);
     });
     host.addEventListener("pointerout", function (e) {
-      var t = e.target.closest("[data-tip]");
+      var t = e.target.closest("[data-tip-kicker]");
       if (!t) return;
       hideTip();
       var bar = t.getAttribute("data-mark");
       if (bar) { var m = host.querySelector(bar); if (m) m.classList.remove("is-active"); }
     });
     host.addEventListener("focusin", function (e) {
-      var t = e.target.closest("[data-tip]");
+      var t = e.target.closest("[data-tip-kicker]");
       if (!t) return;
       var r = t.getBoundingClientRect();
       showTip(t, r.left + r.width / 2, r.top);
+      var bar = t.getAttribute("data-mark");
+      if (bar) { var m = host.querySelector(bar); if (m) m.classList.add("is-active"); }
     });
-    host.addEventListener("focusout", function () { hideTip(); });
-    window.addEventListener("scroll", hideTip, { passive: true });
+    host.addEventListener("focusout", function (e) {
+      hideTip();
+      var t = e.target.closest("[data-tip-kicker]");
+      if (!t) return;
+      var bar = t.getAttribute("data-mark");
+      if (bar) { var m = host.querySelector(bar); if (m) m.classList.remove("is-active"); }
+    });
+    window.addEventListener("scroll", function () {
+      var t = document.activeElement && document.activeElement.closest && document.activeElement.closest("[data-tip-kicker]");
+      if (t) {
+        var r = t.getBoundingClientRect();
+        showTip(t, r.left + r.width / 2, r.top);
+      } else hideTip();
+    }, { passive: true });
   }
 
   /* ---------------- chart registry ---------------- */
